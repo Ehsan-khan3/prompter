@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi‑Variant Prompt Generator • Gemini API</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Inter font: load and apply globally -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Multi‑Variant Prompt Generator</h1>
+    <p class="sub">Enter a raw idea once, then generate refined prompts for chat, code, video, or JSON outputs.</p>
+
+    <div class="two">
+      <textarea id="rawInput" placeholder="e.g., build a website that helps users find hiking trails near them with difficulty ratings, photos, and map view..."></textarea>
+      <button id="refineBtn" class="primary">
+        Refine Prompt
+        <span id="refineSpin" class="spinner"></span>
+      </button>
+    </div>
+
+    <div class="pills">
+      <button class="pill" data-type="refined">Refined Prompt</button>
+      <button class="pill" data-type="code">Code Generation Prompt</button>
+      <button class="pill" data-type="video">Video Generation Prompt</button>
+      <button class="pill" data-type="json">JSON-formatted Prompt</button>
+    </div>
+
+    <div class="outputs">
+      <div id="refinedBlock" class="output-block">
+        <div class="label">Refined Prompt</div>
+        <div class="output-wrapper">
+          <textarea id="refinedOut" class="output" readonly></textarea>
+          <button class="copy-btn" data-target="refinedOut">📋</button>
+        </div>
+      </div>
+      <div id="codeBlock" class="output-block">
+        <div class="label">Code Generation Prompt</div>
+        <div class="output-wrapper">
+          <textarea id="codeOut" class="output" readonly></textarea>
+          <button class="copy-btn" data-target="codeOut">📋</button>
+        </div>
+      </div>
+      <div id="videoBlock" class="output-block">
+        <div class="label">Video Generation Prompt</div>
+        <div class="output-wrapper">
+          <textarea id="videoOut" class="output" readonly></textarea>
+          <button class="copy-btn" data-target="videoOut">📋</button>
+        </div>
+      </div>
+      <div id="jsonBlock" class="output-block">
+        <div class="label">JSON-formatted Prompt</div>
+        <div class="output-wrapper">
+          <textarea id="jsonOut" class="output" readonly></textarea>
+          <button class="copy-btn" data-target="jsonOut">📋</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div id="status" class="small"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
